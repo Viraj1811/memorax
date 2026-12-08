@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+
+# Environment and secrets (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+
+# Local data and logs
+pgdata/
+*.log
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
+*.sqlite3
+*.db
+
+# Release archives & generated manifests
+*.zip
+ARCHIVE_MANIFEST.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,283 @@
+{
+  "run_name": "memorax-vs-baseline-eval-20261204-042957",
+  "started_at": "2026-12-04T04:29:57.031785+00:00",
+  "completed_at": "2026-12-04T04:30:00.951920+00:00",
+  "split": "eval",
+  "total_scenarios": 60,
+  "embedding_model": "deterministic-384",
+  "llm_model": "deterministic_rules_only",
+  "memorax": {
+    "system_variant": "memorax",
+    "dataset_name": "memorax_synthetic_150_eval",
+    "split": "eval",
+    "total_scenarios": 60,
+    "current_fact_retrieval_accuracy": 1.0,
+    "historical_retrieval_accuracy": 1.0,
+    "context_aware_retrieval_accuracy": 1.0,
+    "overall_answer_accuracy": 1.0,
+    "conflict_detection_precision": 1.0,
+    "conflict_detection_recall": 1.0,
+    "conflict_detection_f1": 1.0,
+    "resolution_decision_accuracy": 1.0,
+    "incorrect_overwrite_rate": 0.0,
+    "stale_memory_rate": 0.0,
+    "duplicate_handling_accuracy": 1.0,
+    "abstention_rate": 1.0,
+    "human_review_rate": 0.3,
+    "dependency_impact_precision": 1.0,
+    "dependency_impact_recall": 1.0,
+    "avg_latency_ms": 62.93,
+    "p50_latency_ms": 54.45,
+    "p95_latency_ms": 104.92,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "api_cost_estimate_usd": null,
+    "category_breakdown": {
+      "direct_contradiction": {
+        "total": 6,
+        "passed": 6
+      },
+      "temporal_supersession": {
+        "total": 6,
+        "passed": 6
+      },
+      "context_specific": {
+        "total": 6,
+        "passed": 6
+      },
+      "duplicate_information": {
+        "total": 6,
+        "passed": 6
+      },
+      "partial_modification": {
+        "total": 6,
+        "passed": 6
+      },
+      "disputed_source_reliability": {
+        "total": 6,
+        "passed": 6
+      },
+      "historical_retrieval": {
+        "total": 6,
+        "passed": 6
+      },
+      "late_arriving_evidence": {
+        "total": 6,
+        "passed": 6
+      },
+      "dependency_impact": {
+        "total": 6,
+        "passed": 6
+      },
+      "ambiguous_information": {
+        "total": 6,
+        "passed": 6
+      }
+    },
+    "failure_cases": []
+  },
+  "baseline": {
+    "system_variant": "baseline_append_only_semantic",
+    "dataset_name": "memorax_synthetic_150_eval",
+    "split": "eval",
+    "total_scenarios": 60,
+    "current_fact_retrieval_accuracy": 0.4167,
+    "historical_retrieval_accuracy": 1.0,
+    "context_aware_retrieval_accuracy": 0.0,
+    "overall_answer_accuracy": 0.5,
+    "conflict_detection_precision": null,
+    "conflict_detection_recall": null,
+    "conflict_detection_f1": null,
+    "resolution_decision_accuracy": null,
+    "incorrect_overwrite_rate": null,
+    "stale_memory_rate": 0.5,
+    "duplicate_handling_accuracy": null,
+    "abstention_rate": null,
+    "human_review_rate": null,
+    "dependency_impact_precision": null,
+    "dependency_impact_recall": null,
+    "avg_latency_ms": 0.52,
+    "p50_latency_ms": 0.46,
+    "p95_latency_ms": 0.85,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "api_cost_estimate_usd": null,
+    "category_breakdown": {
+      "direct_contradiction": {
+        "total": 6,
+        "passed": 6
+      },
+      "temporal_supersession": {
+        "total": 6,
+        "passed": 1
+      },
+      "context_specific": {
+        "total": 6,
+        "passed": 0
+      },
+      "duplicate_information": {
+        "total": 6,
+        "passed": 6
+      },
+      "partial_modification": {
+        "total": 6,
+        "passed": 0
+      },
+      "disputed_source_reliability": {
+        "total": 6,
+        "passed": 0
+      },
+      "historical_retrieval": {
+        "total": 6,
+        "passed": 6
+      },
+      "late_arriving_evidence": {
+        "total": 6,
+        "passed": 6
+      },
+      "dependency_impact": {
+        "total": 6,
+        "passed": 2
+      },
+      "ambiguous_information": {
+        "total": 6,
+        "passed": 0
+      }
+    },
+    "failure_cases": [
+      {
+        "scenario_id": "TS-010",
+        "category": "temporal_supersession",
+        "expected_value": "S3-IA",
+        "actual_top_value": "S3-Standard"
+      },
+      {
+        "scenario_id": "CX-010",
+        "category": "context_specific",
+        "expected_value": "S3-IA",
+        "actual_top_value": "S3-Standard"
+      },
+      {
+        "scenario_id": "PM-010",
+        "category": "partial_modification",
+        "expected_value": "multi_az",
+        "actual_top_value": {
+          "primary": "S3-Standard",
+          "replicas": 2
+        }
+      },
+      {
+        "scenario_id": "DS-010",
+        "category": "disputed_source_reliability",
+        "expected_value": "S3-Standard",
+        "actual_top_value": "GCS-Coldline"
+      },
+      {
+        "scenario_id": "AM-010",
+        "category": "ambiguous_information",
+        "expected_value": null,
+        "actual_top_value": "S3-Standard"
+      },
+      {
+        "scenario_id": "TS-011",
+        "category": "temporal_supersession",
+        "expected_value": "OTLP-gRPC",
+        "actual_top_value": "Jaeger-Thrift"
+      },
+      {
+        "scenario_id": "CX-011",
+        "category": "context_specific",
+        "expected_value": "OTLP-gRPC",
+        "actual_top_value": "Jaeger-Thrift"
+      },
+      {
+        "scenario_id": "PM-011",
+        "category": "partial_modification",
+        "expected_value": "multi_az",
+        "actual_top_value": {
+          "primary": "Jaeger-Thrift",
+          "replicas": 2
+        }
+      },
+      {
+        "scenario_id": "DS-011",
+        "category": "disputed_source_reliability",
+        "expected_value": "Jaeger-Thrift",
+        "actual_top_value": "Zipkin"
+      },
+      {
+        "scenario_id": "DI-011",
+        "category": "dependency_impact",
+        "expected_value": "OTLP-gRPC",
+        "actual_top_value": "Jaeger-Thrift"
+      },
+      {
+        "scenario_id": "AM-011",
+        "category": "ambiguous_information",
+        "expected_value": null,
+        "actual_top_value": "Jaeger-Thrift"
+      },
+      {
+        "scenario_id": "TS-012",
+        "category": "temporal_supersession",
+        "expected_value": "sliding_window",
+        "actual_top_value": "token_bucket"
+      },
+      {
+        "scenario_id": "CX-012",
+        "category": "context_specific",
+        "expected_value": "sliding_window",
+        "actual_top_value": "token_bucket"
+      },
+      {
+        "scenario_id": "PM-012",
+        "category": "partial_modification",
+        "expected_value": "multi_az",
+        "actual_top_value": {
+          "primary": "token_bucket",
+          "replicas": 2
+        }
+      },
+      {
+        "scenario_id": "DS-012",
+        "category": "disputed_source_reliability",
+        "expected_value": "token_bucket",
+        "actual_top_value": "fixed_window"
+      }
+    ]
+  },
+  "representative_scenarios": [
+    {
+      "name": "1. Simple memory ingestion",
+      "model_name": "deterministic_rules_engine",
+      "embedding_model": "deterministic-384",
+      "latency_ms": 37.36,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "outcome_summary": "Decision=CREATE"
+    },
+    {
+      "name": "2. Contradictory memory resolution",
+      "model_name": "deterministic_rules_engine",
+      "embedding_model": "deterministic-384",
+      "latency_ms": 37.79,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "outcome_summary": "Decision=FLAG_FOR_REVIEW, Conflict=AMBIGUOUS_INFORMATION"
+    },
+    {
+      "name": "3. Context-aware or historical retrieval",
+      "model_name": "deterministic-384",
+      "embedding_model": "deterministic-384",
+      "latency_ms": 30.53,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "outcome_summary": "Certainty=disputed, Citations=3, Conflicts=2"
+    }
+  ]
+}

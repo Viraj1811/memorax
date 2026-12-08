@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * MemoraX enterprise design tokens.
+ * Default dark theme: deep slate-neutral canvas with restrained indigo accent.
+ * Semantic colors: green = verified active, amber = uncertain/pending, red = unresolved conflict.
+ */
+@layer base {
+  :root {
+    --background: 210 25% 98%;
+    --foreground: 222 36% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 36% 12%;
+    --primary: 239 74% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 24% 93%;
+    --secondary-foreground: 222 32% 18%;
+    --muted: 215 22% 94%;
+    --muted-foreground: 218 14% 42%;
+    --accent: 239 50% 94%;
+    --accent-foreground: 239 68% 36%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 158 72% 32%;
+    --warning: 36 92% 42%;
+    --border: 214 20% 86%;
+    --input: 214 20% 84%;
+    --ring: 239 74% 55%;
+    --radius: 0.5rem;
+
+    --sidebar: 224 28% 10%;
+    --sidebar-foreground: 210 24% 92%;
+    --sidebar-muted: 216 14% 62%;
+    --sidebar-border: 222 22% 18%;
+    --sidebar-active: 239 36% 20%;
+  }
+
+  .dark {
+    --background: 224 22% 6%;
+    --foreground: 210 24% 94%;
+    --card: 223 21% 9%;
+    --card-foreground: 210 24% 94%;
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 223 17% 14%;
+    --secondary-foreground: 210 24% 90%;
+    --muted: 223 17% 13%;
+    --muted-foreground: 216 14% 64%;
+    --accent: 239 32% 18%;
+    --accent-foreground: 238 92% 84%;
+    --destructive: 0 78% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 158 64% 46%;
+    --warning: 38 92% 54%;
+    --border: 222 18% 17%;
+    --input: 222 18% 19%;
+    --ring: 239 84% 67%;
+
+    --sidebar: 224 24% 5%;
+    --sidebar-foreground: 210 22% 92%;
+    --sidebar-muted: 216 14% 58%;
+    --sidebar-border: 222 18% 14%;
+    --sidebar-active: 239 32% 17%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

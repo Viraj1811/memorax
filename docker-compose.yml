@@ -1,0 +1,27 @@
+# Optional: local PostgreSQL for development. The pgvector image is used so the
+# vector extension is available when later phases need it.
+# Start:  docker compose up -d db      Stop:  docker compose down
+name: memorax
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: memorax-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-memorax}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-memorax_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-memorax}
+    ports:
+      # Bound to localhost only so the dev database is not exposed to the network.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - memorax_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  memorax_pgdata:
